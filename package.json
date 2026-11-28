@@ -1,0 +1,7 @@
+{
+  "name": "campus-compass-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small community-powered campus places prototype",
+  "scripts": { "start": "node server.js" }
+}

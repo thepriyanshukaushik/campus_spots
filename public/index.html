@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2"><title>Campus Compass — student local guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Campus Compass home"><span class="brand-mark">C</span><span>campus<span class="brand-light">compass</span></span></a>
+    <div class="campus-select"><span class="campus-icon">⌖</span><span><small>YOUR COMMUNITY</small><strong>Northbridge University</strong></span><span class="chevron">⌄</span></div>
+    <div class="header-right"><span class="live-dot"></span><span>Community updated <b>today</b></span><button class="avatar" title="Student profile">A</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">YOUR CAMPUS, THROUGH STUDENT EYES</p><h1>Find your <em>place.</em></h1><p class="subtitle">The good spots, the honest reviews, the little details that make campus life easier.</p></div>
+      <button class="primary-button" id="suggestOpen"><span>＋</span> Add a spot</button>
+    </section>
+
+    <section class="search-row">
+      <label class="search-box"><span class="search-icon">⌕</span><input id="search" placeholder="Search places, food, study spots…" autocomplete="off"><kbd>⌘ K</kbd></label>
+      <button class="near-button" id="nearMe"><span>◎</span> Near me</button>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Place categories">
+      <button class="filter active" data-filter="All"><span>✳</span> All spots <b id="spotCount">0</b></button>
+      <button class="filter" data-filter="Food"><span>◉</span> Food</button>
+      <button class="filter" data-filter="Study"><span>▤</span> Study</button>
+      <button class="filter" data-filter="Hangout"><span>⌁</span> Hangouts</button>
+      <button class="filter" data-filter="Services"><span>✚</span> Services</button>
+      <button class="filter" data-filter="Safety"><span>♡</span> Safety</button>
+      <span class="filter-spacer"></span><button class="sort-button" id="sortButton">↕ &nbsp; Top rated</button>
+    </nav>
+
+    <section class="content-grid">
+      <div class="map-card">
+        <div class="map-heading"><div><span class="eyebrow">EXPLORE THE NEIGHBOURHOOD</span><h2>Spots around campus</h2></div><button class="map-expand" title="Map view">⛶</button></div>
+        <div class="map" id="map">
+          <div class="map-art">
+            <div class="road road-one"></div><div class="road road-two"></div><div class="road road-three"></div>
+            <div class="park park-one"><span>THE QUAD</span></div><div class="park park-two"><span>GARDENS</span></div>
+            <div class="campus-block"><div class="uni-label">NORTHBRIDGE<br><b>UNIVERSITY</b></div></div>
+            <div class="building b1"></div><div class="building b2"></div><div class="building b3"></div><div class="building b4"></div><div class="building b5"></div><div class="building b6"></div>
+            <div class="map-label label-cafe">OAK STREET</div><div class="map-label label-library">LIBRARY WALK</div><div class="map-label label-gate">NORTH GATE</div>
+          </div>
+          <div class="map-markers" id="markers"></div>
+          <div class="map-controls"><button title="Zoom in">＋</button><button title="Zoom out">−</button><button title="Center map">⌖</button></div>
+          <div class="map-legend"><span><i class="legend-approved"></i> Community approved</span><span><i class="legend-pending"></i> Awaiting review</span></div>
+          <div class="map-credit">Illustrative campus map</div>
+        </div>
+        <div class="map-footer"><span><i class="pulse"></i> <b id="mapResultCount">0 spots</b> shared by this community</span><span>Last community update <b>today</b></span></div>
+      </div>
+
+      <aside class="places-panel">
+        <div class="panel-title"><div><span class="eyebrow">STUDENT-LOVED PLACES</span><h2>Worth checking out <span>↗</span></h2></div><button class="dots" aria-label="More options">···</button></div>
+        <div class="place-list" id="placeList"></div>
+        <button class="view-all" id="viewAll">View all spots <span>→</span></button>
+        <div class="community-note"><div class="note-icon">✳</div><div><b>Made by the community</b><p>Every spot is suggested and reviewed by students like you.</p></div></div>
+      </aside>
+    </section>
+
+    <section class="bottom-strip"><div class="strip-icon">✦</div><div><b>Know a spot we missed?</b><span>Help your campus community find its next favourite place.</span></div><button class="text-button" id="suggestBottom">Add a spot <span>→</span></button><div class="strip-stats"><span><b id="approvedCount">0</b> approved spots</span><span><b id="reviewCount">0</b> student reviews</span></div></section>
+    <footer>Campus Compass <span>·</span> A community guide for Northbridge University <span class="footer-right">Prototype · Information is community contributed</span></footer>
+  </main>
+
+  <dialog id="suggestDialog" class="dialog"><form id="suggestForm"><button type="button" class="dialog-close" data-close>×</button><span class="eyebrow">GROW THE GUIDE</span><h2>Share a spot</h2><p class="dialog-sub">Suggest a place for your campus community. It will appear once approved.</p><label>Place name<input name="name" required maxlength="80" placeholder="e.g. The little chai cart"></label><label>Category<select name="category"><option>Food</option><option>Study</option><option>Hangout</option><option>Services</option><option>Safety</option><option>Other</option></select></label><label>Why should students know about it?<textarea name="description" required maxlength="240" rows="3" placeholder="Share the useful details…"></textarea></label><div class="form-row"><label>Latitude <input name="lat" type="number" step="any" placeholder="Optional"></label><label>Longitude <input name="lng" type="number" step="any" placeholder="Optional"></label></div><p class="form-hint">Map coordinates are optional in this demo. Leave blank to use the campus centre.</p><button class="primary-button submit-button">Submit for community review <span>→</span></button><div class="form-message" id="formMessage"></div></form></dialog>
+
+  <dialog id="reviewDialog" class="dialog"><form id="reviewForm"><button type="button" class="dialog-close" data-close>×</button><span class="eyebrow">PASS IT ON</span><h2>Leave a review</h2><p class="dialog-sub" id="reviewPlaceName"></p><input type="hidden" name="placeId"><label>Your rating<select name="rating"><option value="5">★★★★★ — Loved it</option><option value="4">★★★★ — Really good</option><option value="3">★★★ — It was okay</option><option value="2">★★ — Could be better</option><option value="1">★ — Not for me</option></select></label><label>Your tip for other students<textarea name="text" required maxlength="300" rows="3" placeholder="What should they know before they go?"></textarea></label><button class="primary-button submit-button">Post review <span>→</span></button><div class="form-message" id="reviewMessage"></div></form></dialog>
+
+  <dialog id="rideDialog" class="dialog"><form id="rideForm"><button type="button" class="dialog-close" data-close>×</button><span class="eyebrow">GETTING THERE</span><h2>Book a ride</h2><p class="dialog-sub">Demo booking only — no driver or ride service will be contacted.</p><input type="hidden" name="placeId"><label>Destination<input id="rideDestination" readonly></label><label>Pickup location<input name="pickup" required maxlength="120" value="Northbridge University" placeholder="Enter your pickup location"></label><div class="form-row"><label>Pickup time<input name="pickupTime" type="datetime-local" required></label><label>Passengers<select name="passengers"><option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option></select></label></div><button class="primary-button submit-button">Confirm demo booking <span>→</span></button><div class="form-message" id="rideMessage"></div></form></dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
